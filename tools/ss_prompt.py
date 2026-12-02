@@ -130,7 +130,7 @@ SAYS = {
     "ssLight": "Setting the light and the time of day",
     "ssMove": "Moving the machine",
     "ssShot": "Taking a picture",
-    "ssOrbit": "Taking pictures all round it",
+    "ssOrbit": "Taking pictures all around it",
     "ssBurst": "Taking a burst of pictures",
     "ssColors": "Taking it in every color",
     "ssUi": "Taking a picture of the screen",
@@ -146,7 +146,7 @@ SAYS = {
 
 
 def step_says(step):
-    """'11/36 ssOrbit 6' -> 'Taking pictures all round it'."""
+    """'11/36 ssOrbit 6' -> 'Taking pictures all around it'."""
     cmd = (step or "").partition(" ")[2].split()
     if not cmd:
         return ""

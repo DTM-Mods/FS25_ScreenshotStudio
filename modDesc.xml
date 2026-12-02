@@ -18,7 +18,7 @@ Right Ctrl + 6: every color. The current view once in each shop color of the veh
 
 Pictures are 1920x1080 where the game allows it and go to modSettings/FS25_ScreenshotStudio/<mod name>/.
 
-Console: ssShot [auto], ssView [angle] [up], ssClear [on|off], ssOrbit [count] [distance], ssUi [seconds], ssBurst [count] [seconds], ssColors [option], ssLight [preset] [hour], ssGolden [hour], ssTarget [name], ssList [name], ssMove [back], ssSpot [clear], ssEnter [name], ssMenu [name], ssTab [name], ssType [text], ssClick [text], ssKeys [keys], ssFolder [name], ssQuiet [on|off], ssRadius [metres], ssMethod [method], ssProbe.]]></en>
+Console: ssShot [auto], ssView [angle] [up], ssClear [on|off], ssOrbit [count] [distance], ssUi [seconds], ssBurst [count] [seconds], ssColors [option], ssLight [preset] [hour], ssGolden [hour], ssTarget [name], ssList [name], ssMove [back], ssSpot [clear], ssEnter [name], ssMenu [name], ssTab [name], ssType [text], ssClick [text], ssKeys [keys], ssFolder [name], ssQuiet [on|off], ssRadius [meters], ssMethod [method], ssProbe.]]></en>
         <de><![CDATA[Ein Werkzeug für Modder: Screenshots deiner Mod für den ModHub und deine Webseite, vom Spiel aufgenommen. Nur Einzelspieler.
 
 Rechte Strg + 1: sauberes Bild der aktuellen Ansicht, ohne HUD.

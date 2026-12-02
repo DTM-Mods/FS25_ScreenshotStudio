@@ -354,7 +354,7 @@ def focus_game():
 
     u.EnumWindows(each, 0)
     for hwnd in windows:
-        u.ShowWindow(hwnd, 9)                 # restore if minimised
+        u.ShowWindow(hwnd, 9)                 # restore if minimized
         u.keybd_event(0x12, 0, 0, 0)          # a tap of Alt lets this process change the foreground
         u.keybd_event(0x12, 0, 2, 0)
         u.SetForegroundWindow(hwnd)

@@ -48,7 +48,7 @@ SS.UI_DELAY = 5              -- seconds
 SS.BURST_SHOTS = 20
 SS.BURST_SECONDS = 3
 SS.MAX_COLORS = 60          -- the Apache 1958 has 47 body colors
-SS.PLACEABLE_RADIUS = 18     -- metres; buildings don't say how big they are
+SS.PLACEABLE_RADIUS = 18     -- meters; buildings don't say how big they are
 SS.MAX_PLACEABLE_DISTANCE = 150
 SS.MAX_VEHICLE_DISTANCE = 40 -- on foot: every color of the nearest vehicle
 SS.LIST_RADIUS = 150         -- ssList without a name: what's this close
@@ -58,9 +58,9 @@ SS.HERO_ELEVATION = 10
 SS.VIEW_ANGLE = 35           -- framed views (colors, ssShot auto, a target): degrees off the front
 SS.VIEW_ELEVATION = 12       -- degrees up
 SS.FRAME_FILL = 0.85         -- how much of the picture the machine may fill (edge to edge = 1)
-SS.MIN_DISTANCE = 4          -- metres
+SS.MIN_DISTANCE = 4          -- meters
 SS.avoidObstacles = true     -- framed views look for walls, poles, cars in the way (ssClear off)
-SS.CROWN = 4.5               -- metres a tree's branches reach from its trunk (crowns have no collision)
+SS.CROWN = 4.5               -- meters a tree's branches reach from its trunk (crowns have no collision)
 
 -- Tried in this order until one writes a file. The last one always works.
 SS.METHODS = {
@@ -918,7 +918,7 @@ function SS:isClear(pos, corners, subjects)
         end
     end
     -- trees: rays only hit the trunk, the crown has no collision. Along the line to the middle,
-    -- a trunk within CROWN metres means branches in the picture.
+    -- a trunk within CROWN meters means branches in the picture.
     if overlapBox ~= nil and CollisionFlag ~= nil and type(CollisionFlag.TREE) == "number" then
         local tx, ty, tz = (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2, (lo[3] + hi[3]) / 2
         local dx, dy, dz = tx - cx, ty - cy, tz - cz
@@ -1556,10 +1556,10 @@ end
 -- ssMove takes the machine (the target, else what you sit in) with everything hitched to it to a
 -- flat, open place, and ssMove back returns it. Like the game's own teleport: unhitch, move every
 -- part of every vehicle with physics off, physics on, hitch again (a Ropa's header stays on).
-SS.SPOT_RADII = { 40, 70, 100, 140, 190, 250, 320 }   -- metres from the machine, nearest first
+SS.SPOT_RADII = { 40, 70, 100, 140, 190, 250, 320 }   -- meters from the machine, nearest first
 SS.SPOT_ANGLES = 16
-SS.SPOT_FLAT = 0.8          -- metres up or down allowed over the place
-SS.SPOT_CLEARANCE = 8       -- free metres around the machine, for the camera
+SS.SPOT_FLAT = 0.8          -- meters up or down allowed over the place
+SS.SPOT_CLEARANCE = 8       -- free meters around the machine, for the camera
 SS.spots = {}               -- map id -> { x, z, yaw }: ssSpot
 SS.moved = nil              -- { vehicles, combos, poses, name } while moved
 
@@ -1619,7 +1619,7 @@ local function ground(x, z)
     return getTerrainHeightAtWorldPos(g_currentMission.terrainRootNode, x, 0, z)
 end
 
--- the same poses turned by dYaw round (cx, cz) and set down at (x, z), each part as high above the
+-- the same poses turned by dYaw around (cx, cz) and set down at (x, z), each part as high above the
 -- ground there as it was here
 function SS:movedPoses(poses, cx, cz, x, z, dYaw)
     local c, s = math.cos(dYaw), math.sin(dYaw)
@@ -1939,7 +1939,7 @@ function SS:orbit(count, distance)
     local shots = {}
     local positions, skipped = self:orbitPositions(t, count or self.ORBIT_SHOTS, distance)
     if #positions == 0 then
-        -- blocked all round is more likely a wrong reading than a real wall on every side: take
+        -- blocked all around is more likely a wrong reading than a real wall on every side: take
         -- the plain positions, and say so
         log("Orbit around %s: looked blocked from every side (%s); taken without checking", tostring(t.what),
             skipped[1] or "?")
@@ -2509,7 +2509,7 @@ function SS:checkPendingCamera()
     end
 end
 
--- On foot, WALK_DISTANCE metres out on the side of the main view: behind that camera, and only a
+-- On foot, WALK_DISTANCE meters out on the side of the main view: behind that camera, and only a
 -- speck in the orbit's rear views. Out of a vehicle the way AdvancedFarmManager does it.
 SS.WALK_DISTANCE = 60
 function SS:walkToTarget(target)
@@ -2725,7 +2725,7 @@ SS.COMMANDS = {
     { "ssKeys", "For the runner: keys to type into the game, e.g. ctrl+f tractor enter (the runner types them)", "consoleKeys" },
     { "ssFolder", "Folder name for the next shots, empty = automatic", "consoleFolder" },
     { "ssQuiet", "Hide other mods' drawing (Courseplay, AutoDrive, hints) during shots: on/off", "consoleQuiet" },
-    { "ssRadius", "Orbit radius around buildings in metres", "consoleRadius" },
+    { "ssRadius", "Orbit radius around buildings in meters", "consoleRadius" },
     { "ssProbe", "Tests which screenshot calls work (see log)", "consoleProbe" },
     { "ssMethod", "Screenshot method: render_png, render_jpg, screen; empty = find again", "consoleMethod" },
 }

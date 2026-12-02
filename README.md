@@ -55,7 +55,7 @@ The keys can be changed in Options > Controls (Right Ctrl + 4 is still called `S
 ## From the game to the repo
 
 1. Load a single-player save, put the machine somewhere nice, **Right Ctrl + 4** for golden hour (again for the other lights).
-2. Sit in it and press **Right Ctrl + 2**. Hands off for about 15 seconds while the camera goes round.
+2. Sit in it and press **Right Ctrl + 2**. Hands off for about 15 seconds while the camera goes around.
 3. Press **Right Ctrl + 5** and drive it into work: the burst gives you the "in action" shot ModHub wants. For script mods, open the mod's screen and use **Right Ctrl + 3**.
 4. For the dtmmods.com page: set up a nice view (outside camera) and press **Right Ctrl + 6** for the same view in every color.
 5. Pick the best ones:
@@ -150,7 +150,7 @@ python tools/fs25_run_game.py run 1 --steps "ssFolder FS25_Searchables" "ssMenu 
 
 `--without-mod FS25_OldMod` (again for more) switches a mod off in the save for that run only, for one that clashes with the mod you photograph; the mod list is put back afterwards. Player Trading+ and its old version Utilities & Waste Management both keep their hooks in the same fields of the game's classes: with both on, the old one wins and Player Trading+ has no ESC page.
 
-A menu needs something in it to be worth a picture. For Player Trading+ that's a save with more than one farm and a few trades: a copy of your save in an empty slot with neighbour farms and invoices added works (the runner's save backup keeps it as it was).
+A menu needs something in it to be worth a picture. For Player Trading+ that's a save with more than one farm and a few trades: a copy of your save in an empty slot with neighbor farms and invoices added works (the runner's save backup keeps it as it was).
 
 ## How the pictures are taken
 
@@ -235,9 +235,9 @@ Every batch writes `_shots_<time>_<kind>.xml` next to its pictures: per picture 
 | Command | |
 |---------|--|
 | `ssShot [auto]` | clean shot of your view; `auto`: the machine you sit in (or the target) framed by itself |
-| `ssClear [on\|off]` | framed views move round walls, poles and cars in the way (on) or not (off); empty = switch |
+| `ssClear [on\|off]` | framed views move around walls, poles and cars in the way (on) or not (off); empty = switch |
 | `ssView [degrees] [up]` | the angle for framed views: degrees off the front (35), degrees up (12); `180` = from behind, `-35` the other front corner, `90` side-on; empty = default |
-| `ssOrbit [count] [distance]` | orbit with `count` ring shots (8) at `distance` metres (by size) |
+| `ssOrbit [count] [distance]` | orbit with `count` ring shots (8) at `distance` meters (by size) |
 | `ssUi [seconds]` | UI shot after `seconds` (5) |
 | `ssBurst [count] [seconds]` | burst of `count` shots (20) every `seconds` (3); again to stop |
 | `ssColors [option]` | every color (see above) |
@@ -255,7 +255,7 @@ Every batch writes `_shots_<time>_<kind>.xml` next to its pictures: per picture 
 | `ssKeys <keys>` | in an autorun: keys for the runner to type into the game |
 | `ssFolder [name]` | folder for the next shots (e.g. `FS25_Searchables` for UI shots); empty = automatic |
 | `ssQuiet [on\|off]` | other mods' drawing hidden during shots (on) or left in (off); empty = switch |
-| `ssRadius [metres]` | how big buildings are for the orbit (18) |
+| `ssRadius [meters]` | how big buildings are for the orbit (18) |
 | `ssMethod [render_png\|render_jpg\|screen]` | force how pictures are taken (render again even after a crash); empty = find it again, leaving render out if it crashed the game |
 | `ssProbe` | tries every screenshot call and writes the results to the log (`modSettings/FS25_ScreenshotStudio/probe/`) |
 
