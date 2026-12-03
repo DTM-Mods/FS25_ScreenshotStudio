@@ -224,6 +224,11 @@ SS.consoleBurst(SS, "3", "0.1")
 times = capture_times(g, 3)
 gaps = [round(b - a, 2) for a, b in zip(times, times[1:])]
 check(len(times) == 3 and all(0.5 <= d <= 0.56 for d in gaps), f"SHOT-060 at least 0.5 s apart ({gaps})")
+g.run(2)
+SS.consoleBurst(SS, "2", "1.4")
+check(g.notes()[-1] == "Screenshot Studio: burst, 2 shots, one every 1 s. Right Ctrl + 5 again to stop.",
+      f"SHOT-061 the seconds in whole seconds ({g.notes()[-1]})")
+g.run(4)
 # stop while a picture is being taken: it ends after that picture
 SS.consoleBurst(SS, "5", "1")
 g.run(0.85)

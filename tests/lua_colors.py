@@ -204,3 +204,44 @@ check(g.ev("getVisibility(T.tractor.rootNode)") is False and g.ev("getVisibility
       "COLOR-031 the vehicle and what is hitched are hidden")
 g.run(20)
 check(len(g.files("color_")) == 3 and g.ev("getVisibility(T.tractor.rootNode)") is True, "COLOR-032 a hitched vehicle's failing copy doesn't skip the color")
+# ... nor does one that the game reports as not loaded
+g = color_game()
+SS, T = g.SS, g.T
+g.ex("""T.tractorItem = { xmlFilename = "m1240.xml", configurations = { baseColor = { { name = "Red", index = 1 }, { name = "Blue", index = 2 } } } }
+T.tractor.configFileName = "m1240.xml"
+T.tractor.configurations = { baseColor = 1 }
+T.tractor.components = { { node = T.tractor.rootNode } }
+local get = g_storeManager.getItemByXMLFilename
+g_storeManager.getItemByXMLFilename = function(self, f) if f == "m1240.xml" then return T.tractorItem end return get(self, f) end
+function T.implement:getRootVehicle() return T.tractor end
+local load = VehicleLoadingData.load
+function VehicleLoadingData:load(cb, target, args)
+    if args.main ~= true then return cb(target, {}, VehicleLoadingState.ERROR, args) end
+    return load(self, cb, target, args)
+end""")
+g.clear_logs()
+SS.consoleColors(SS)
+g.run(20)
+check(len(g.files("color_")) == 3 and any("the copy of M1240 didn't load" in l for l in g.logs()),
+      "COLOR-032 COLOR-023 a hitched vehicle's copy the game reports as not loaded: logged, the color still taken")
+
+# --- a copy the game refuses to place or to delete: logged, the batch goes on
+g = color_game(before="""local load = VehicleLoadingData.load
+function VehicleLoadingData:load(cb, target, args)
+    return load(self, function(t, vehicles, state, a)
+        if vehicles[1] ~= nil then
+            vehicles[1].setAbsolutePosition = function() error("no room") end
+            vehicles[1].delete = function() error("still in use") end
+        end
+        return cb(t, vehicles, state, a)
+    end, target, args)
+end""")
+SS, T = g.SS, g.T
+g.clear_logs()
+SS.consoleColors(SS, "rimColor")
+g.run(20)
+logs = g.logs()
+check(sum("Placing the copy: " in l and "no room" in l for l in logs) == 2 and len(g.files("color_")) == 2,
+      "COLOR-026 a copy that can't be placed: logged, still photographed")
+check(sum("Deleting the copy: " in l and "still in use" in l for l in logs) == 2 and SS.session is None,
+      "COLOR-026 a copy that can't be deleted: logged, the batch goes on to the end")

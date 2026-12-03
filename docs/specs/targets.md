@@ -6,14 +6,14 @@ the framed views, and `ssEnter` gets the player to it.
 ## The vehicle group
 - **TGT-001** Sitting in a vehicle, the group is its root vehicle (what it is attached to, if anything) and every
   vehicle the root lists as its children (the game's list, or a table keyed by vehicle), each once, the root first.
-- **TGT-002** The subject of a group is the last attached vehicle from a mod (not the root); when there is none, the
-  root itself. The group's name ("what") is the root's name.
+- **TGT-002** Without a target, the subject of a group is the last attached vehicle from a mod (not the root); when
+  there is none, the root itself. The group's name ("what") is the root's name (a target: see TGT-024).
 - **TGT-003** A vehicle's name is its `getName()`, "vehicle" when it has none or it fails; a building's is its
   `getName()`, else "building".
 
 ## On foot
-- **TGT-010** On foot without a target, the orbit goes around the nearest building whose distance is under 150 m,
-  where a base-game building counts 50 m farther than it is (mods first).
+- **TGT-010** On foot without a target, the orbit goes around the nearest building, a base-game building counting
+  50 m farther than it is (mods first); a building whose distance counted that way isn't under 150 m is left out.
 - **TGT-011** On foot without a target, every color takes the nearest vehicle within 40 m that has a config file and
   isn't a pallet, where a base-game vehicle counts 50 m farther (mods first); none: an in-game notification
   "Screenshot Studio: sit in the vehicle or stand next to it" and the log "Every color: no vehicle (sit in it, or
@@ -31,7 +31,7 @@ the framed views, and `ssEnter` gets the player to it.
 - **TGT-023** A target that was sold or deleted is dropped the next time it's needed; the log says "Target <name> is
   gone (sold or deleted): back to what you sit in or stand next to".
 - **TGT-024** A vehicle target is photographed wherever the player is: its group is the target with what it is
-  attached to, its subject the target itself, and the orbit, every color, the folder and the shot lists follow it.
+  attached to, its subject and its name ("what") the target itself, and the orbit, every color, the folder and the shot lists follow it.
 - **TGT-025** A building target is orbited (see FRAME-040); every color refuses it (the log says "Every color: the
   target <name> is a building, it has no colors", ssColors answers "Not possible (see log)").
 - **TGT-026** `ssList` logs everything within 150 m, nearest first; `ssList <text>` everything on the map whose name
@@ -64,3 +64,6 @@ the framed views, and `ssEnter` gets the player to it.
   camera is switched to.
 - **TGT-054** Already sitting in the vehicle, ssEnter doesn't ask the game to enter it again; without a player it
   answers "No player".
+- **TGT-055** When the game refuses to let the player in, ssEnter answers "Getting in failed: <error>". Walking to a
+  target answers "Can't get to the target" without a player or without anything to frame, and "Getting to the target
+  failed: <error>" when the game refuses the move (or has no way to move the player: "no teleportTo").

@@ -200,3 +200,21 @@ T.xmlFiles[SETTINGS] = g.table({"screenshotStudio.method": "", "screenshotStudio
 SS.loadMap(SS)
 check(SS.spots.A.x == 1.5 and SS.spots.A.z == 2 and SS.spots.A.yaw == 0.25 and SS.spots.B is None and SS.spots.C.yaw == 0,
       "MOVE-032 spots read back; one without a number skipped, a missing yaw is 0")
+
+# --- without a player ssSpot saves nothing
+g = Game()
+SS = g.SS
+g.ex("g_localPlayer = nil")
+check(SS.consoleSpot(SS) == "No player" and g.settings() is None and len(list(SS.spots.keys())) == 0,
+      "MOVE-033 without a player: No player, nothing saved")
+
+# --- a vehicle the game refuses to place: logged, the rest still moves and is hitched again
+g = Game(before=HITCH)
+SS, T = g.SS, g.T
+g.ex('T.implement.setAbsolutePosition = function() error("stuck in the ground") end')
+before = node(g, T.tractor.rootNode)
+g.clear_logs()
+msg = SS.consoleMove(SS)
+check(any("Moving PX150 XL: " in l and "stuck in the ground" in l for l in g.logs()) and node(g, T.tractor.rootNode) != before
+      and lua_list(T.hitch.order)[-1] == "attach" and msg.startswith("Moved M1240 with 1 hitched"),
+      f"MOVE-006 the refusal is logged; the tractor still moves and the implement is hitched again ({msg})")

@@ -146,6 +146,52 @@ check(rg.parse_keys("rshift+p lalt+m") == [("chord", ["rshift", "p"]), ("chord",
       "RUN-060 keys: left and right modifiers by name (Right Shift + P)")
 check(rg.parse_keys("click@235,250 rclick@960,540 move@10,20 wheel@900,600 e") == [("mouse", ("click", 235, 250)), ("mouse", ("rclick", 960, 540)), ("mouse", ("move", 10, 20)), ("mouse", ("wheel", 900, 600)), ("text", "e")],
       "RUN-060 keys: click@x,y, rclick@x,y and move@x,y are the mouse at that point of a 1920x1080 picture")
+# send_keys with a stand-in for Windows (user32) and the clock: what goes to the game window
+class FakeUser32:
+    def __init__(self):
+        self.events = []
+    def MapVirtualKeyW(self, vk, kind): return 1000 + vk
+    def keybd_event(self, vk, scan, flags, extra): self.events.append(("key", vk, scan, flags))
+    def VkKeyScanW(self, code): ch = chr(code); return ord(ch.upper()) | (0x100 if ch.isupper() else 0)
+    def GetClientRect(self, hwnd, ref): ref._obj.right, ref._obj.bottom = 1600, 900
+    def ClientToScreen(self, hwnd, ref): ref._obj.x, ref._obj.y = 100, 50
+    def SetCursorPos(self, x, y): self.events.append(("pos", x, y))
+    def mouse_event(self, flags, dx, dy, data, extra): self.events.append(("mouse", flags, data))
+fu, slept = FakeUser32(), []
+real_focus, real_user32, real_sleep = rg.focus_game, rg.user32, rg.time.sleep
+rg.focus_game, rg.user32, rg.time.sleep = (lambda: 42), (lambda: fu), slept.append
+try:
+    sent = rg.send_keys(rg.parse_keys("ctrl+f Ab"))
+    keys_ev, keys_sleep = list(fu.events), list(slept)
+    fu.events[:], slept[:] = [], []
+    rg.send_keys(rg.parse_keys("up rctrl"))
+    ext_ev = list(fu.events)
+    fu.events[:] = []
+    rg.send_keys(rg.parse_keys("click@960,540 rclick@0,1080 mclick@1920,0 wheel@10,10 move@480,270"))
+    mouse_ev = list(fu.events)
+    rg.focus_game = lambda: None
+    fu.events[:] = []
+    unfocused = rg.send_keys(rg.parse_keys("enter click@1,1"))
+finally:
+    rg.focus_game, rg.user32, rg.time.sleep = real_focus, real_user32, real_sleep
+F, A, B = ord("F"), ord("A"), ord("B")
+check(sent and keys_ev == [("key", 0x11, 1000 + 0x11, 0), ("key", F, 1000 + F, 0),
+                           ("key", F, 1000 + F, 2), ("key", 0x11, 1000 + 0x11, 2),
+                           ("key", 0x10, 1000 + 0x10, 0), ("key", A, 1000 + A, 0), ("key", A, 1000 + A, 2), ("key", 0x10, 1000 + 0x10, 2),
+                           ("key", B, 1000 + B, 0), ("key", B, 1000 + B, 2)],
+      f"RUN-063 keys down with their scan codes, up in reverse order; a capital with Shift ({keys_ev})")
+check(keys_sleep.count(0.08) == 3 and keys_sleep.count(4.0) == 1 and keys_sleep.index(4.0) == keys_sleep.index(0.08) + 4,
+      f"RUN-063 each key held 0.08 s; 4 s after the chord ({keys_sleep})")
+check([e[3] for e in ext_ev] == [1, 3, 1, 3], f"RUN-063 the arrows and right ctrl are extended keys ({ext_ev})")
+pos = [e for e in mouse_ev if e[0] == "pos"]
+clicks = [e for e in mouse_ev if e[0] == "mouse"]
+check(pos[3] == ("pos", 900, 500) and pos[7] == ("pos", 100, 950) and pos[11] == ("pos", 1700, 50) and pos[15] == ("pos", 108, 58) and pos[19] == ("pos", 500, 275)
+      and pos[0] == ("pos", 888, 488) and len(pos) == 20,
+      f"RUN-063 a point scaled from 1920x1080 to the window's inner area at its place, reached in steps ({pos})")
+check(clicks == [("mouse", 2, 0), ("mouse", 4, 0), ("mouse", 8, 0), ("mouse", 16, 0), ("mouse", 32, 0), ("mouse", 64, 0)]
+      + [("mouse", 0x800, -120 & 0xFFFFFFFF)] * 5,
+      f"RUN-063 click, rclick and mclick press and release; wheel 5 notches down; move nothing more ({clicks})")
+check(unfocused is False and fu.events == [], "RUN-063 no game window in front: nothing typed")
 w8 = rg.LogWatch()
 w8.feed("2026-11-13 11:00:01 [ScreenshotStudio] autorun: step 4/9 ssKeys ctrl+f tractor -> Keys for the runner to type: ctrl+f tractor\n")
 typed, said = [], []
@@ -825,6 +871,24 @@ d2.close("Stopped", "See the runner's window")
 e2 = json.load(open(pf2))
 check(e2 == dict(e2, state="exit", after=8, title="Stopped"), "STEP-024 the end: exit after 8 seconds")
 check(d2.last.get("state") == "exit" and d2.bar["frac"] == 1.0 and d2.bar["left"] == 0, "STEP-024 the bar full at the end")
+# --no-window: no window process, the file still written; with the window, the window process starts
+import subprocess as _sub
+opened = []
+class _Proc:
+    def __init__(self, args, *a, **k):
+        opened.append(list(args))
+real_popen = _sub.Popen
+_sub.Popen = _Proc
+try:
+    pw = os.path.join(tmp, "pw", "prompt.json")
+    dw0 = sp.Director(["ssShot"], pw, window=False, voice=False).start()
+    no_window = list(opened)
+    dw1 = sp.Director(["ssShot"], os.path.join(tmp, "pw1", "prompt.json"), window=True, voice=False).start()
+finally:
+    _sub.Popen = real_popen
+check(no_window == [] and dw0.proc is None and json.load(open(pw))["title"] == "Getting ready"
+      and len(opened) == 1 and opened[0][-2].endswith("prompt.json") and dw1.proc is not None,
+      f"STEP-029 --no-window: no window opened, the window file still written; without it the window opens ({opened})")
 seen_done = []
 real_write = sp.Director.write
 d3 = sp.Director(["ssShot"], os.path.join(tmp, "p3", "prompt.json"), window=False, voice=False)

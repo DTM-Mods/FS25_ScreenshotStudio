@@ -27,7 +27,7 @@ numbers the modDesc description and the README state, tied to the code so the do
   box; an action the game doesn't know is skipped.
 - **PKG-012** Loading the script wraps `Gui.draw` (the menus can draw while other mods are muted, see QUIET-020) and
   appends to `Gui.update` (the batch, a pending menu page and the autorun go on while a menu pauses the mission, see
-  SHOT-041, MENU-004, AUTO-030); the game's own functions still run with all their arguments.
+  SHOT-052, MENU-004, AUTO-030); the game's own functions still run with all their arguments.
 
 ## The tools zip
 - **PKG-020** `tools/build_tools_zip.py [out_dir]` writes `ScreenshotStudio_Tools.zip` (default into `dist/`) with

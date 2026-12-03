@@ -52,3 +52,9 @@ without anyone at the keyboard.
 ## ssKeys
 - **MENU-040** `ssKeys <keys>` only answers "Keys for the runner to type: <keys>" (in an autorun the log line is the
   runner's note, see RUN-061); the mod presses nothing. Alone it answers "ssKeys <keys>: e.g. ctrl+f tractor enter".
+
+## When the game refuses
+- **MENU-050** When the game raises an error, the command answers what failed with the error: ssMenu "Opening the
+  menu failed: <error>" (a page) or "Opening <name> failed: <error>" (a screen or dialog), ssTab "Switching the tab
+  failed: <error>" or "Going to the page failed: <error>", ssType "Writing into the text field failed: <error>" and
+  ssClick "Clicking <text, else id> failed: <error>".

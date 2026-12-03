@@ -125,3 +125,34 @@ check(SS.consoleClick(SS) == "No buttons on this screen", "MENU-032 none")
 # --- ssKeys
 g = Game()
 check(g.SS.consoleKeys(g.SS) == "ssKeys <keys>: e.g. ctrl+f tractor enter", "MENU-040 alone: how to use it")
+
+# --- when the game refuses
+g = Game(before=MENUS)
+SS, T = g.SS, g.T
+g.ex("function g_gui:showGui(n) error('gui broke') end; function g_gui:showDialog(n) error('dialog broke') end")
+msg = SS.consoleMenu(SS, "prices")
+check(msg.startswith("Opening the menu failed: ") and "gui broke" in msg and SS.pendingPage is None,
+      f"MENU-050 ssMenu: the in-game menu doesn't open ({msg})")
+msg, msg2 = SS.consoleMenu(SS, "shopmenu"), SS.consoleMenu(SS, "yesno")
+check(msg.startswith("Opening ShopMenu failed: ") and "gui broke" in msg
+      and msg2.startswith("Opening YesNoDialog failed: ") and "dialog broke" in msg2,
+      f"MENU-050 ssMenu: a screen or dialog doesn't open ({msg}, {msg2})")
+g.ex("""T.menu.pageFrames = { T.p1, T.p2 }; T.menu.currentPage = T.p3
+T.p3.subCategoryPaging = { texts = { 'General' }, setState = function() error('tab broke') end }""")
+msg = SS.consoleTab(SS, "general")
+check(msg.startswith("Switching the tab failed: ") and "tab broke" in msg, f"MENU-050 ssTab: the tab ({msg})")
+g.ex("T.p3.subCategoryPaging = nil; function T.menu:goToPage() error('page broke') end")
+msg = SS.consoleTab(SS, "prices")
+check(msg.startswith("Going to the page failed: ") and "page broke" in msg, f"MENU-050 ssTab: the page ({msg})")
+g.ex("""local f = { id = "searchBox" }
+function f:setText() error('read only') end
+function f:getText() return "" end
+function f:setForcePressed() end
+g_gui.currentGui = { elements = { f } }""")
+msg = SS.consoleType(SS, "x")
+check(msg.startswith("Writing into the text field failed: ") and "read only" in msg, f"MENU-050 ssType ({msg})")
+g.ex("""g_gui.currentGui = { elements = { { id = "okButton", text = "OK", onClickCallback = function() error('click broke') end },
+    { id = "noText", onClickCallback = function() error('click broke') end } } }""")
+msg, msg2 = SS.consoleClick(SS, "ok"), SS.consoleClick(SS, "notext")
+check(msg.startswith("Clicking OK failed: ") and "click broke" in msg and msg2.startswith("Clicking noText failed: "),
+      f"MENU-050 ssClick: by its text, else its id ({msg}, {msg2})")

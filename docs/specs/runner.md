@@ -75,8 +75,14 @@ folder, and it keeps the savegame as it was.
   1920x1080 picture of the game; any other word is typed letter by letter.
 - **RUN-061** Each ssKeys step the log shows is typed once, and the runner prints "Typing into the game: <keys>" or
   "! Couldn't bring the game window to the front to type: <keys>".
-- **RUN-062** The keys reach the game: held for a frame, scan codes included, 4 s after a chord, the mouse scaled to
-  the window. [manual]
+- **RUN-062** The keys and the mouse reach the running game: it sees each key in a frame, and a point lands where it
+  was meant on the game's picture (RUN-063). [manual]
+- **RUN-063** Typing goes to the game window brought to the front (none: nothing is typed). Each key goes down with
+  its scan code, flagged as extended for delete, the arrows, home, end, the page keys, right ctrl and right alt, stays
+  down 0.08 s and comes up in reverse order; a letter that needs Shift is typed with Shift; after a chord the runner
+  waits 4 s. A mouse point of a 1920x1080 picture is scaled to the window's inner area at its place on the screen,
+  where the pointer arrives in small steps; then click, rclick and mclick press and release that button, wheel turns
+  the wheel 5 notches down, and move does nothing more.
 
 ## The game
 - **RUN-070** The game counts as running when Windows' task list, as CSV, lists FarmingSimulator2025Game.exe.

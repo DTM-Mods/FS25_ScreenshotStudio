@@ -45,6 +45,8 @@ the copy is deleted after its picture and the vehicle itself never changes.
   didn't load in 30 s, skipped".
 - **COLOR-025** Each color's copies are deleted before the next color and at the end; a copy that comes after its
   color was skipped or the batch stopped is deleted at once.
+- **COLOR-026** A copy the game refuses to place is logged as "Placing the copy: <error>" and still photographed; one
+  it refuses to delete is logged as "Deleting the copy: <error>"; the batch goes on.
 
 ## What is hitched
 - **COLOR-030** Every vehicle hitched with the photographed one that has a shop entry with a color option comes along:

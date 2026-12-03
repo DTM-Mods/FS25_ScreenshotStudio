@@ -41,6 +41,7 @@ player says "next" or presses Right Shift + 9. `tools/ss_prompt.py` (with `ss_sp
   corner (16 pixels apart); without a game window, at the screen's top right.
 - **STEP-028** The states have their colors: HANDS OFF gray, GET READY yellow, YOUR TURN green, PAUSED purple, DONE
   blue.
+- **STEP-029** The runner's `--no-window` opens no window; what it would show is still written (STEP-025).
 
 ## Going on
 - **STEP-030** "next" (or "go", "ready", "done", "next step") or Right Shift + 9 on a waitgo step writes

@@ -193,4 +193,6 @@ check(any("renderScreenshot png" in l and "call ok, file written" in l for l in 
       and any("saveScreenshot .jpg" in l and "call ERROR, file missing (" in l and "no jpg" in l for l in lines),
       "METHOD-052 the call, ok or ERROR, written or missing, the error")
 g.run(7.5)
-check(g.settings()["screenshotStudio.trying"] == "", "METHOD-051 cleared 10 s later")
+check(g.settings()["screenshotStudio.trying"] == "" and SS.method is None and not SS.renderOk
+      and not any("works and the game is fine" in l for l in g.logs()),
+      "METHOD-051 METHOD-021 cleared 10 s later; render isn't proven safe, it isn't the known method")

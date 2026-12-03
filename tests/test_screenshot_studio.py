@@ -623,7 +623,7 @@ msg = SS.consoleTarget(SS, 'px150')
 check('on M1240' in msg, f'TGT-020 ssTarget px150: the header on the tractor ({msg})')
 SS.consoleEnter(SS)
 check(same(G.g_localPlayer.vehicle, T.tractor), 'TGT-051 ssEnter: into the tractor the target hangs on')
-check(SS.targetCamera(SS) is None and SS.getCurrentWhat(SS) == 'PX150 XL', 'TGT-031 TGT-041 sitting in the target: your own view, named after the target')
+check(SS.targetCamera(SS) is None and SS.getCurrentWhat(SS) == 'PX150 XL', 'TGT-024 TGT-031 TGT-041 sitting in the target: your own view, named after the target (not the tractor)')
 
 msg = SS.consoleTarget(SS, 'pig')
 check(msg.startswith('Target: building Pig Barn'), f'TGT-020 ssTarget pig: a building ({msg})')

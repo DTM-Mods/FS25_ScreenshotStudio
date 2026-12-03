@@ -70,7 +70,7 @@ covers the batch and the four kinds that aren't colors: clean shot, orbit, UI sh
   least 1, whole numbers) of the current view, one every `seconds` (3 by default, at least 0.5), the first right
   away; ssBurst answers "Burst started".
 - **SHOT-061** Starting a burst shows the notification "Screenshot Studio: burst, <N> shots, one every <S> s. Right
-  Ctrl + 5 again to stop."
+  Ctrl + 5 again to stop.", with <S> in whole seconds.
 - **SHOT-062** With a render method known the HUD stays up during a burst, for driving (the render leaves it out);
   with the screen method, or none known yet, it is hidden.
 - **SHOT-063** Right Ctrl + 5 or `ssBurst` again stops the burst: no more pictures; waiting for the next picture it

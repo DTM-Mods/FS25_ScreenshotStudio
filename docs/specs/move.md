@@ -18,6 +18,8 @@ go on a map.
   flat place", plus "; NOT hitched again: <names>" for implements that aren't on their vehicle afterwards; the log
   says the same and "ssMove back returns it".
 - **MOVE-005** A moved target the player doesn't sit in: the player is walked to it as for ssEnter (TGT-052).
+- **MOVE-006** A vehicle the game refuses to put in its new place is logged as "Moving <name>: <error>"; the other
+  vehicles still move and everything is hitched again.
 
 ## Finding a place
 - **MOVE-010** With a spot saved for this map (MOVE-030) the machine goes there, facing the saved direction.
@@ -45,3 +47,4 @@ go on a map.
   open, flat place by itself".
 - **MOVE-032** The spots are read back when the mod loads (up to 100; one without a number for x or z is skipped, a
   missing yaw is 0).
+- **MOVE-033** Without a player, `ssSpot` answers "No player" and saves nothing.

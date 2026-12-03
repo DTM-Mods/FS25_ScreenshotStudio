@@ -227,6 +227,14 @@ check(all(abs(math.hypot(p[0], p[2]) - 18 * 2.4) < 1e-6 for p in pos) and pos[0]
       "FRAME-034 FRAME-041 without a box: a circle at 2.4 x radius around 3 m above the root")
 pos = [pos_of(p) for p in lua_list(SS.orbitPositions(SS, t, 4, 20)[0])]
 check(len(pos) == 8 and all(abs(math.hypot(p[0], p[2]) - 20) < 1e-6 for p in pos), "FRAME-034 ssOrbit 4 20: the circle at 20 m")
+# a group has a box, but ssOrbit's distance still means the plain circle: no framing, no obstacle check
+g2 = Game()
+g2.ex("T.calls = 0; local rc = raycastClosest; function raycastClosest(...) T.calls = T.calls + 1; return rc(...) end")
+gt = g2.SS.getOrbitTarget(g2.SS)
+gpos = [pos_of(p) for p in lua_list(g2.SS.orbitPositions(g2.SS, gt, 4, 20)[0])]
+check(gt.corners is not None and len(gpos) == 8 and g2.T.calls == 0
+      and all(abs(math.hypot(p[0] - gt.x, p[2] - gt.z) - 20) < 1e-6 and p[3:] == (gt.x, gt.y, gt.z) for p in gpos),
+      "FRAME-034 a group with ssOrbit's distance: the circle at 20 m around its middle, unframed, unchecked")
 SS.consoleRadius(SS, "1")
 t = SS.placeableTarget(SS, T.shed)
 pos = [pos_of(p) for p in lua_list(SS.orbitPositions(SS, t, 8)[0])]

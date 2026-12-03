@@ -29,6 +29,9 @@ check(g.same(grp.subject, T.tractor), "TGT-002 no attached mod vehicle: the root
 g.ex("T.tractor.customEnvironment = nil")
 grp = SS.getVehicleGroup(SS)
 check(g.same(grp.subject, T.tractor) and SS.getCurrentModName(SS) == "basegame", "TGT-002 TGT-030 a base-game root alone: itself, folder basegame")
+g.ex("T.cart.customEnvironment = nil; function T.tractor:getChildVehicles() return { T.tractor, T.implement, T.cart } end")
+grp = SS.getVehicleGroup(SS)
+check(g.same(grp.subject, T.implement), "TGT-002 a base-game vehicle hitched last isn't the subject: the last one from a mod is")
 
 # names
 g = Game()
@@ -229,3 +232,29 @@ ang = math.degrees(math.atan2(tp[0] - t.x, tp[2] - t.z)) - math.degrees(t.yaw)
 check(msg == "Walking to Roller: on foot 60 m from it (it has no seat), so its detail loads" and G.g_localPlayer.vehicle is None
       and abs(math.hypot(tp[0] - t.x, tp[2] - t.z) - 60) < 1e-6 and abs(ang - 90) < 1e-6 and abs(tp[1] - 100.2) < 1e-9,
       f"TGT-052 out of the vehicle, 60 m out at ssView's angle, 0.2 m above the ground ({msg}, {ang})")
+
+# --- the game refuses: getting in, walking to a target
+g = Game()
+SS, T, G = g.SS, g.T, g.G
+g.ex("""g_currentMission.vehicleSystem.vehicles = { T.tractor }; g_localPlayer.vehicle = nil
+function g_localPlayer:requestToEnterVehicle(v) error("seat taken") end""")
+msg = SS.consoleEnter(SS)
+check(msg.startswith("Getting in failed: ") and "seat taken" in msg and G.g_localPlayer.vehicle is None and SS.pendingCamera is None,
+      f"TGT-055 the game refuses to let the player in ({msg})")
+g = Game()
+SS, T, G = g.SS, g.T, g.G
+g.ex("""T.roller = { rootNode = T.newNode(400, 100, 400), customEnvironment = "FS25_Roller", size = { length = 6, width = 4, height = 2 } }
+function T.roller:getName() return "Roller" end
+g_currentMission.vehicleSystem.vehicles = { T.tractor, T.roller }
+g_localPlayer.vehicle = nil
+function g_localPlayer:teleportTo() error("no ground") end""")
+SS.consoleTarget(SS, "roller")
+msg = SS.consoleEnter(SS)
+check(msg.startswith("Getting to the target failed: ") and "no ground" in msg, f"TGT-055 the game refuses the move ({msg})")
+g.ex("g_localPlayer.teleportTo = nil")
+msg = SS.consoleEnter(SS)
+check(msg == "Getting to the target failed: no teleportTo", f"TGT-055 no way to move the player ({msg})")
+target = SS.getTarget(SS)
+g.ex("g_localPlayer = nil")
+r = SS.walkToTarget(SS, target)
+check(tuple(r) == (False, "Can't get to the target"), f"TGT-055 without a player ({r})")
