@@ -18,6 +18,8 @@ the framed views, and `ssEnter` gets the player to it.
   isn't a pallet, where a base-game vehicle counts 50 m farther (mods first); none: an in-game notification
   "Screenshot Studio: sit in the vehicle or stand next to it" and the log "Every color: no vehicle (sit in it, or
   stand within 40 m)".
+- **TGT-012** On foot without a target, a building or vehicle the game has deleted (`isDeleted`, or no root node any
+  more) is passed over, for the orbit (TGT-010) and for every color (TGT-011), as ssTarget does (TGT-020).
 
 ## ssTarget and ssList
 - **TGT-020** `ssTarget <text>` finds vehicles (not pallets, not deleted) and buildings whose shop name, mod name or

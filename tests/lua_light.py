@@ -83,3 +83,31 @@ SS = g.SS
 SS.consoleLight(SS, "golden")
 SS.deleteMap(SS)
 check(SS.light is None and SS.lightSaved is None, "LIGHT-024 leaving the game forgets the preset and the time")
+
+# --- saving while a preset is on: the savegame gets the remembered time
+g = Game(before="""FSCareerMissionInfo = {}
+function FSCareerMissionInfo:saveToXMLFile(arg)
+    local env = g_currentMission.environment
+    T.saved = { env.currentMonotonicDay, env.currentDay, env.dayTime, self, arg }
+    return "saved", nil, 3
+end""")
+SS, T = g.SS, g.T
+g.ex("T.timeCalls = {}; local set = T.env.setEnvironmentTime; function T.env:setEnvironmentTime(...) table.insert(T.timeCalls, { ... }); return set(self, ...) end")
+info = g.ev("{ name = 'career' }")
+res = g.ev("function(info) return { FSCareerMissionInfo.saveToXMLFile(info, 'x') } end")(info)
+check(res[1] == "saved" and res[3] == 3 and g.ev("select('#', FSCareerMissionInfo.saveToXMLFile({}, 'x'))") == 3
+      and len(lua_list(T.timeCalls)) == 0 and T.saved[3] == 8 * HOUR,
+      "LIGHT-025 without a preset the save is left alone (no time set, what it returns passed on)")
+SS.consoleLight(SS, "golden")
+g.ex("T.env.dayTime = T.env.dayTime + 60000; T.env.currentDay = 10")   # a game minute went by
+g.clear_logs()
+calls_before = len(lua_list(T.timeCalls))
+res = g.ev("function(info) local a, b, c = FSCareerMissionInfo.saveToXMLFile(info, 'x'); return { a, b, c } end")(info)
+saved = lua_list(T.saved)
+check(saved[0] == 10 and saved[1] == 10 and saved[2] == 8 * HOUR and g.same(saved[3], info) and saved[4] == "x",
+      f"LIGHT-025 the savegame gets the remembered day and time, not the preset's hour ({saved[:3]})")
+check(T.env.dayTime == 18.5 * HOUR + 60000 and SS.light == 1 and len(lua_list(T.timeCalls)) == calls_before + 2
+      and res[1] == "saved" and res[3] == 3,
+      f"LIGHT-025 right after the save the preset's time comes back, the preset stays on ({T.env.dayTime})")
+check(any("Saving with the game's own time; the light preset comes back after the save" in l for l in g.logs()),
+      "LIGHT-025 the log says so")

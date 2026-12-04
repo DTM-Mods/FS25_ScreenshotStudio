@@ -225,6 +225,22 @@ g.run(20)
 check(len(g.files("color_")) == 3 and any("the copy of M1240 didn't load" in l for l in g.logs()),
       "COLOR-032 COLOR-023 a hitched vehicle's copy the game reports as not loaded: logged, the color still taken")
 
+# --- a hitched vehicle without a matching choice still gets a copy, in the choice it has now
+g = color_game()
+SS, T = g.SS, g.T
+g.ex("""T.tractorItem = { xmlFilename = "m1240.xml", configurations = { baseColor = { { name = "Yellow", index = 1 }, { name = "Black", index = 2 } } } }
+T.tractor.configFileName = "m1240.xml"
+T.tractor.configurations = { baseColor = 2, wheel = 4 }
+T.tractor.components = { { node = T.tractor.rootNode } }
+local get = g_storeManager.getItemByXMLFilename
+g_storeManager.getItemByXMLFilename = function(self, f) if f == "m1240.xml" then return T.tractorItem end return get(self, f) end
+function T.implement:getRootVehicle() return T.tractor end""")
+SS.consoleColors(SS)
+g.run(30)
+trac = [(l.cfg.baseColor, l.cfg.wheel) for l in lua_list(T.loadLog) if l.file == "m1240.xml"]
+check(trac == [(1, 4), (2, 4), (2, 4)] and len(g.files("color_")) == 3,
+      f"COLOR-033 COLOR-030 Red -> Yellow and Green Metallic -> Black by place; Blue (4th) has none: a copy as it is now ({trac})")
+
 # --- a copy the game refuses to place or to delete: logged, the batch goes on
 g = color_game(before="""local load = VehicleLoadingData.load
 function VehicleLoadingData:load(cb, target, args)

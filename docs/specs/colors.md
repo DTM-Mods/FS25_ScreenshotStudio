@@ -52,7 +52,10 @@ the copy is deleted after its picture and the vehicle itself never changes.
 - **COLOR-030** Every vehicle hitched with the photographed one that has a shop entry with a color option comes along:
   the same option when it has more than one choice, else its own pick (COLOR-002, COLOR-004). For each color it gets
   a copy too, in the choice with the same name (any case), else the one at the same place in its list; with neither,
-  no copy of it for that color.
+  a copy in the choice it has now (see COLOR-033).
 - **COLOR-031** The vehicle and everything that comes along are hidden (each visible component) while the batch runs
   and shown again when it ends or is stopped.
 - **COLOR-032** A hitched vehicle's copy that fails to load doesn't skip the color.
+- **COLOR-033** A hitched vehicle without a choice of that name or at that place in its list still gets a copy for
+  that color, loaded with the configurations it has now (its color unchanged), so the picture never misses the
+  hidden original.

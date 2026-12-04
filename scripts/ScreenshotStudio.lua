@@ -499,7 +499,7 @@ function SS:getOrbitTarget()
     local best, bestDist
     local system = g_currentMission ~= nil and g_currentMission.placeableSystem or nil
     for _, p in ipairs(system ~= nil and system.placeables or {}) do
-        if p.rootNode ~= nil then
+        if not isGone(p) then
             local x, _, z = getWorldTranslation(p.rootNode)
             local d = MathUtil.vector2Length(x - px, z - pz)
             if p.customEnvironment == nil then d = d + 50 end
@@ -565,7 +565,7 @@ function SS:getColorVehicle()
     local system = g_currentMission.vehicleSystem
     local best, bestDist
     for _, v in ipairs(system ~= nil and system.vehicles or {}) do
-        if v.rootNode ~= nil and v.configFileName ~= nil and not v.isPallet then
+        if not isGone(v) and v.configFileName ~= nil and not v.isPallet then
             local x, _, z = getWorldTranslation(v.rootNode)
             local d = MathUtil.vector2Length(x - px, z - pz)
             local score = d + (v.customEnvironment == nil and 50 or 0)
@@ -1490,8 +1490,9 @@ end
 function SS:loadCopy(s, shot)
     local loads = { { vehicle = s.colorVehicle, storeItem = s.storeItem, config = shot.config, id = shot.configId, main = true } }
     for k, e in ipairs(s.colorExtras or {}) do
+        -- no choice for this color: a copy as it is now, so its hidden original isn't missing from the picture
         local id = shot.extraIds ~= nil and shot.extraIds[k] or nil
-        if id ~= nil then table.insert(loads, { vehicle = e.vehicle, storeItem = e.storeItem, config = e.config, id = id }) end
+        table.insert(loads, { vehicle = e.vehicle, storeItem = e.storeItem, config = e.config, id = id })
     end
     s.copies, s.pendingLoads, s.mainFailed = {}, #loads, false
     -- The callbacks can come at once (on an error), so the state is set first.
@@ -1500,7 +1501,7 @@ function SS:loadCopy(s, shot)
         local v = l.vehicle
         local configs = {}
         for k, id in pairs(v.configurations or {}) do configs[k] = id end
-        configs[l.config] = l.id
+        if l.id ~= nil then configs[l.config] = l.id end
         local x, y, z = getWorldTranslation(v.rootNode)
         local rx, ry, rz = getWorldRotation(v.rootNode)
         local data = VehicleLoadingData.new()
@@ -2799,6 +2800,29 @@ if Gui ~= nil and Gui.draw ~= nil then
         local ok, err = pcall(guiDraw, gui, ...)
         SS:setMuted(true, true)
         if not ok then error(err, 0) end
+    end
+end
+
+-- Saving while a preset is on: the savegame gets the remembered time, not the preset's hour. The game
+-- writes environment.xml inside FSCareerMissionInfo:saveToXMLFile (after what mods prepend to it,
+-- before what they append), so the old time is set for that call and the preset's comes back after.
+function SS:saveWithOwnTime(saveToXMLFile, info, ...)
+    local env, g = self:getEnv(), self.lightSaved
+    if env == nil or g == nil or self.light == nil then return saveToXMLFile(info, ...) end
+    local now = { env.currentMonotonicDay, env.currentDay, env.dayTime, env.daysPerPeriod }
+    self:setTime(env, g[1], g[2], g[3], g[4])
+    log("Saving with the game's own time; the light preset comes back after the save")
+    local results = { n = 0 }
+    local function keep(...) results = { n = select("#", ...), ... } end
+    keep(saveToXMLFile(info, ...))
+    self:setTime(env, now[1], now[2], now[3], now[4])
+    return unpack(results, 1, results.n)
+end
+
+if FSCareerMissionInfo ~= nil and FSCareerMissionInfo.saveToXMLFile ~= nil then
+    local saveToXMLFile = FSCareerMissionInfo.saveToXMLFile
+    FSCareerMissionInfo.saveToXMLFile = function(info, ...)
+        return SS:saveWithOwnTime(saveToXMLFile, info, ...)
     end
 end
 

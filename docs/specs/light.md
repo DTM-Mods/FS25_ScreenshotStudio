@@ -38,3 +38,8 @@ back afterwards. Only the time changes, never the day, so crops don't grow.
 - **LIGHT-023** Without a remembered time, going back answers "Light: the game's own"; without an environment a preset
   answers "No environment".
 - **LIGHT-024** Leaving the game forgets the preset and the remembered time.
+- **LIGHT-025** Saving the game while a preset is on writes the remembered time, not the preset's hour: just before
+  the game saves (`FSCareerMissionInfo:saveToXMLFile`, inside which the game writes environment.xml) the remembered
+  day and time are set, and right after it the day and time from just before the save come back; the preset stays on.
+  The log says "Saving with the game's own time; the light preset comes back after the save". Without a preset on,
+  the save is left alone.

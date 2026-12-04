@@ -2,6 +2,12 @@
 
 The release page of a version takes its text from the section of that version here.
 
+## 0.2.2.8
+
+- Fixed: saving the game while a light preset is on (Right Ctrl + 4, `ssLight`) saved the preset's hour; the savegame now gets the game's own time, and the preset stays on after the save.
+- Fixed: on foot, the orbit and every color could pick a building or vehicle that had just been sold or deleted.
+- Fixed: in every color, a hitched vehicle with no matching color for a picture was missing from it; it now stays in the picture in its own color.
+
 ## 0.2.2.7
 
 - **Step window:** while the game runner takes pictures, a small window beside the game shows how far the run is (progress bar, the folder being shot, time left) and what's going on: HANDS OFF, GET READY, YOUR TURN, PAUSED. It never takes the focus and is never in the pictures (`--no-window`: without it).

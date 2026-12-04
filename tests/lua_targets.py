@@ -258,3 +258,11 @@ target = SS.getTarget(SS)
 g.ex("g_localPlayer = nil")
 r = SS.walkToTarget(SS, target)
 check(tuple(r) == (False, "Can't get to the target"), f"TGT-055 without a player ({r})")
+
+# deleted buildings and vehicles are passed over on foot
+g = foot(bld(20, "FS25_M", "gone20") + ", " + bld(60, "FS25_M", "mod60"))
+g.ex("g_currentMission.placeableSystem.placeables[1].isDeleted = true")
+check(g.SS.getOrbitTarget(g.SS).what == "mod60", "TGT-012 the orbit passes over a deleted building")
+g = foot("", veh(5, "FS25_M", name="gone5") + ", " + veh(20, "FS25_M", name="mod20"))
+g.ex("g_currentMission.vehicleSystem.vehicles[1].isDeleted = true")
+check(g.SS.getColorVehicle(g.SS).n == "mod20", "TGT-012 every color passes over a deleted vehicle")
