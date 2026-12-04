@@ -179,7 +179,7 @@ What it does: checks the game isn't running, the installed zip is this repo's ve
 
 On a step by hand the window shows YOUR TURN with the text and says it out loud (Windows' own voice). When you're done, say **"next"** (or "go", "done") or press **Right Shift + 9**: the runner writes `autorun_go_<step>.txt` next to `autorun.xml` and the game goes on. **"pause"** / **Right Shift + 8** shows you're away ("go on" when you're back); a `waitgo` waits anyway, at most `waitgo <seconds>` (600). A timed step with a note (`wait 60 # Drive it`) shows a countdown instead and goes on by itself. The voice control knows only those few words (Windows' offline speech recognition, nothing recorded or sent); the keys always work, also without a microphone. The same idea as Video Studio's step window.
 
-The mod only runs `autorun.xml` in the save it names, only when it's less than 20 minutes old, and deletes it once read: a normal game never runs it. The steps are console commands, `wait <seconds>`, `waitgo [<max seconds>]` and `quit`; each starts when the one before is done, the first 10 seconds after the save is running. Two screens wait for Enter: "There are updates available for some selected mods" before loading (Enter = START, the save starts with the mods you have), and START after loading. Once the game has logged `Auto start local savegame` and the log has been quiet for 12 seconds, the script brings the game window to the front and presses Enter (every 10 seconds until the game says `Entered Gameplay`). `--no-press`: you press it.
+The mod only runs `autorun.xml` in the save it names, only when it's less than 20 minutes old, and deletes it once read: a normal game never runs it. The steps are console commands, `wait <seconds>`, `waitgo [<max seconds>]` and `quit`; each starts when the one before is done, the first 10 seconds after the save is running. Two screens wait for Enter: "There are updates available for some selected mods" before loading (Enter = START, the save starts with the mods you have), and START after loading. Once the game has logged `Auto start local savegame` and the log has been quiet for 12 seconds, the script brings the game window to the front and presses Enter (every 10 seconds until the game says `Entered Gameplay`, at most 8 times). `--no-press`: you press it.
 
 ## Framing
 
@@ -193,7 +193,7 @@ The mod moves its own camera so the whole machine is in the picture: each vehicl
 ![An orbit picture full of pine branches](docs/images/trees_pigbarn.jpg)
 *Why the crowns are checked: an orbit position at the Pig Barn before the tree check.*
 
-**Buildings** are framed by their placement test area (the box the game checks when you place them: width, length and height). A flat test area gets a height of half its longer side. `ssRadius` set by hand still wins. For a building, `ssEnter` walks you over (see "What gets photographed") and the `building` plan of the runner takes a framed picture in each light and an orbit: `run-game.cmd 1 --plan building --target "PigBarnWithRobot"`.
+**Buildings** are framed by their placement test area (the box the game checks when you place them: width, length and height). A flat test area gets a height of 0.45 times its longer side, between 4 and 18 m. `ssRadius` set by hand still wins. For a building, `ssEnter` walks you over (see "What gets photographed") and the `building` plan of the runner takes a framed picture in each light and an orbit: `run-game.cmd 1 --plan building --target "PigBarnWithRobot"`.
 
 ![The Pig Barn and the Alpaca PRX500, framed by their test areas](docs/images/buildings.jpg)
 
@@ -212,7 +212,7 @@ What's hitched to it changes color with it: the header on a beet harvester, the 
 
 ![The Tiger in its shed behind a beam, and moved 40 m into the open](docs/images/move_tiger.jpg)
 
-Where to: `ssSpot` saves where you stand and the way you look as the place for this map (in `settings.xml`; `ssSpot clear` forgets it). Without a spot, the mod looks around the machine, 40 to 320 m out, nearest first, for a place that's flat (within 0.8 m) and empty (nothing within 8 m of the machine: `overlapBox`), not in water; the machine keeps its heading. Buildings stay where they are. With the runner: `--move` puts `ssMove` after getting in and `ssMove back` before quitting (and the save is put back after the run anyway).
+Where to: `ssSpot` saves where you stand and the way you look as the place for this map (in `settings.xml`; `ssSpot clear` forgets it). Without a spot, the mod looks around the machine, 40 to 320 m out, nearest first, for a place that's flat (within 0.8 m plus 2% of the distance looked at: the machine's half diagonal plus 8 m) and empty (nothing within 8 m of the machine: `overlapBox`), not in water; the machine keeps its heading. Buildings stay where they are. With the runner: `--move` puts `ssMove` after getting in and `ssMove back` before quitting (and the save is put back after the run anyway).
 
 ## Other mods on the screen
 

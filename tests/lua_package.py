@@ -163,7 +163,8 @@ texts = {
     "15 or 30 degrees": f"steps {dodges[0]} or {dodges[1]} degrees",
     "60 colors": f"At most {SS.MAX_COLORS} colors",
     "40 to 320 m": f"{lua_list(SS.SPOT_RADII)[0]} to {lua_list(SS.SPOT_RADII)[-1]} m out",
-    "0.8 m": f"flat (within {SS.SPOT_FLAT:g} m)",
+    "0.8 m plus 2%": f"flat (within {SS.SPOT_FLAT:g} m plus {round(SS.SPOT_FLAT_SHARE * 100)}% of the distance looked at: "
+                     f"the machine's half diagonal plus {SS.SPOT_CLEARANCE} m)",
     "8 m": f"nothing within {SS.SPOT_CLEARANCE} m",
     "20 minutes": f"less than {SS.AUTORUN_MAX_AGE} minutes old",
     "10 seconds": f"the first {SS.AUTORUN_START_S} seconds after the save",
@@ -185,5 +186,18 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 spec = importlib.util.spec_from_file_location("fs25_run_game_pkg", os.path.join(ROOT, "tools", "fs25_run_game.py"))
 rg = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(rg)
-check(f"quiet for {rg.StartPresser.QUIET} seconds" in readme and f"every {rg.StartPresser.EVERY} seconds until" in readme,
-      "PKG-033 the README: Enter after 12 quiet seconds, again every 10")
+check(f"quiet for {rg.StartPresser.QUIET} seconds" in readme and f"every {rg.StartPresser.EVERY} seconds until" in readme
+      and f"`Entered Gameplay`, at most {rg.StartPresser.MAX} times)" in readme,
+      "PKG-033 the README: Enter after 12 quiet seconds, again every 10, at most 8 times")
+check(f"A flat test area gets a height of {SS.FLAT_BOX_SHARE:g} times its longer side, between {SS.FLAT_BOX_MIN} and "
+      f"{SS.FLAT_BOX_MAX} m." in readme and (SS.FLAT_BOX_SHARE, SS.FLAT_BOX_MIN, SS.FLAT_BOX_MAX) == (0.45, 4, 18),
+      "PKG-034 the README: a flat test area 0.45 times its longer side high, 4 to 18 m")
+
+# --- the ModHub upload sheet
+version = MODDESC.findtext("version")
+sheet = open(os.path.join(ROOT, "modhub", "README.md"), encoding="utf-8").read()
+row = re.search(r"\| Version \| (.*?) \|", sheet)
+check(row is not None and row.group(1) == " ".join(f"`{d}`" for d in version.split(".")),
+      f"PKG-035 modhub/README.md's Version row is modDesc's {version} ({row and row.group(1)})")
+logs = re.findall(r"Changelog ([0-9.]+) ?:", sheet)
+check(logs == [version] * 3, f"PKG-035 its English, German and French changelogs are for {version} ({logs})")

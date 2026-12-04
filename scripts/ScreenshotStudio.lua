@@ -61,6 +61,8 @@ SS.FRAME_FILL = 0.85         -- how much of the picture the machine may fill (ed
 SS.MIN_DISTANCE = 4          -- meters
 SS.avoidObstacles = true     -- framed views look for walls, poles, cars in the way (ssClear off)
 SS.CROWN = 4.5               -- meters a tree's branches reach from its trunk (crowns have no collision)
+SS.FLAT_BOX_SHARE = 0.45     -- a building's flat test area: this much of its longer side high,
+SS.FLAT_BOX_MIN, SS.FLAT_BOX_MAX = 4, 18   -- in meters, between these
 
 -- Tried in this order until one writes a file. The last one always works.
 SS.METHODS = {
@@ -91,6 +93,7 @@ SS.MIST = {
 -- (the Apache 1958's baseColor is its hub color, its body is designColor).
 SS.COLOR_CONFIGS = { "baseColor", "baseMaterial", "designColor", "designMaterial", "rimColor", "wrappingColor" }
 SS.BODY_WORDS = { "body", "paint", "karosserie", "lackierung" }
+-- (both spellings of tire on purpose: other mods' XML titles can be British; never shown)
 SS.NOT_BODY_WORDS = { "hub", "rim", "wheel", "tire", "tyre", "felge", "nabe", "seat", "sitz", "interior",
     "innen", "leather", "leder", "light", "beacon", "glass" }
 
@@ -995,7 +998,7 @@ function SS:viewOf(v, others)
 end
 
 -- A building's box from its placement test areas (start node + end node: width, height, length in
--- the start node's space). Flat areas get a height of about half their longer side.
+-- the start node's space). Flat areas get a height of 0.45 times their longer side, 4 to 18 m.
 function SS:placeableCorners(p)
     local spec = p.spec_placement
     local corners = {}
@@ -1004,7 +1007,7 @@ function SS:placeableCorners(p)
         if s ~= nil and e ~= nil and worldToLocal ~= nil then
             local ex, ey, ez = worldToLocal(s, getWorldTranslation(e))
             if math.abs(ey) < 1 then
-                ey = math.min(18, math.max(4, 0.45 * math.max(math.abs(ex), math.abs(ez))))
+                ey = math.min(self.FLAT_BOX_MAX, math.max(self.FLAT_BOX_MIN, self.FLAT_BOX_SHARE * math.max(math.abs(ex), math.abs(ez))))
             end
             for _, x in ipairs({ 0, ex }) do
                 for _, y in ipairs({ 0, ey }) do
@@ -1559,7 +1562,8 @@ end
 -- part of every vehicle with physics off, physics on, hitch again (a Ropa's header stays on).
 SS.SPOT_RADII = { 40, 70, 100, 140, 190, 250, 320 }   -- meters from the machine, nearest first
 SS.SPOT_ANGLES = 16
-SS.SPOT_FLAT = 0.8          -- meters up or down allowed over the place
+SS.SPOT_FLAT = 0.8          -- meters up or down allowed over the place,
+SS.SPOT_FLAT_SHARE = 0.02   -- plus this share of the distance looked at (half diagonal + clearance)
 SS.SPOT_CLEARANCE = 8       -- free meters around the machine, for the camera
 SS.spots = {}               -- map id -> { x, z, yaw }: ssSpot
 SS.moved = nil              -- { vehicles, combos, poses, name } while moved
@@ -1697,7 +1701,7 @@ function SS:findSpot(vehicles, cx, cz, radius, yaw)
                     lo, hi = math.min(lo, h), math.max(hi, h)
                 end
             end
-            fits = hi - lo <= self.SPOT_FLAT + need * 0.02
+            fits = hi - lo <= self.SPOT_FLAT + need * self.SPOT_FLAT_SHARE
             if fits and g_currentMission.environmentAreaSystem ~= nil and g_currentMission.environmentAreaSystem.getWaterYAtWorldPosition ~= nil then
                 local ok, wy = pcall(g_currentMission.environmentAreaSystem.getWaterYAtWorldPosition,
                     g_currentMission.environmentAreaSystem, x, h0, z)
@@ -1878,8 +1882,9 @@ function SS:setLight(i, hour)
     self.light = i
     self:setWeather(env, preset.weather)
     local mist = self:setMist(env, preset.fog == true)
+    local minutes = math.floor(h * 60 + 0.5)     -- rounded to the minute: 16.999 is 17:00, never 16:60
     local msg = string.format("Light %d/%d: %s, %02d:%02d%s. Again for the next.", i, #self.LIGHTS, preset.text,
-        math.floor(h), math.floor((h % 1) * 60 + 0.5), (preset.fog and not mist) and " (no fog in this game)" or "")
+        math.floor(minutes / 60), minutes % 60, (preset.fog and not mist) and " (no fog in this game)" or "")
     notify("Screenshot Studio: " .. msg)
     return msg
 end
@@ -1975,8 +1980,9 @@ function SS:burst(count, seconds)
     local ok = self:start("burst", shots, self:getCurrentModName(),
         { what = self:getCurrentWhat(), keepHud = method ~= nil and method.render })
     if ok then
-        notify(string.format("Screenshot Studio: burst, %d shots, one every %.0f s. Right Ctrl + 5 again to stop.",
-            count, waitMs / 1000))
+        -- to a tenth of a second, no ".0": 3, 0.5, 1.4 (whole seconds showed 0.5 as "0")
+        notify(string.format("Screenshot Studio: burst, %d shots, one every %s s. Right Ctrl + 5 again to stop.",
+            count, (string.format("%.1f", waitMs / 1000):gsub("%.0$", ""))))
     end
     return ok
 end
@@ -2772,6 +2778,7 @@ function SS:deleteMap()
     self.light, self.lightSaved = nil, nil
     self.autorun, self.autorunChecked, self.pendingCamera = nil, nil, nil
     self.target = nil
+    self.pendingPage, self.menuFailed = nil, nil   -- an ssMenu page still opening, or one that didn't
 end
 
 function SS:update(dt)

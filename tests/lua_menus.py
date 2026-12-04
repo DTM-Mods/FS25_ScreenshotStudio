@@ -57,6 +57,20 @@ SS.autorun = None
 SS.menuFailed = "x"
 check(SS.consoleUi(SS, "1") == "UI shot coming, open the menu", "MENU-008 outside an autorun the UI shot is taken anyway")
 g.run(2)
+# leaving the game while a page is still opening: the GUI goes on updating in the main menu, nothing is logged
+g2 = Game(before=MENUS)
+g2.ex("T.blocked = T.p1")
+g2.SS.consoleMenu(g2.SS, "map")
+had = g2.SS.pendingPage is not None
+g2.SS.deleteMap(g2.SS)
+g2.clear_logs()
+for _ in range(40):
+    g2.G.Gui.update(g2.G.Gui)
+check(had and g2.SS.pendingPage is None and g2.SS.menuFailed is None and not any("didn't open" in l for l in g2.logs()),
+      f"CON-011 leaving forgets the page still opening: no 'didn't open' after leaving ({g2.logs()})")
+g2.SS.menuFailed = "InGameMenuMapFrame"
+g2.SS.deleteMap(g2.SS)
+check(g2.SS.menuFailed is None, "CON-011 leaving forgets a page that didn't open")
 # screens and dialogs
 check(SS.consoleMenu(SS, "shopmenu") == "Opened ShopMenu" and lua_list(T.gui.shown)[-1] == "ShopMenu", "MENU-006 the exact name first (any case)")
 check(SS.consoleMenu(SS, "shop") == "Opened ShopConfigScreen", "MENU-006 else the first that contains it")

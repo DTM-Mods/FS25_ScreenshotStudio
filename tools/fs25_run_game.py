@@ -1,9 +1,12 @@
 """Starts Farming Simulator 25 with a savegame, lets Screenshot Studio take its pictures, ends the game.
 
     python fs25_run_game.py saves                                 your savegames, and which have the mod
-    python fs25_run_game.py run <save> [--plan smoke|orbit|colors|lights|burst] [--steps "ssOrbit" ...]
-                                       [--target "PX150"] [--keep-open] [--sheet] [--anyway] [--dry-run]
+    python fs25_run_game.py run <save> [--plan smoke|orbit|colors|lights|burst|building|menus]
+                                       [--steps "ssOrbit" ...] [--target "PX150"] [--menu UWMFrame]
+                                       [--folder <name>] [--move] [--keep-open] [--stay] [--sheet]
+                                       [--anyway] [--dry-run] (--help: all options)
     python fs25_run_game.py plans                                 what each plan does
+    python fs25_run_game.py close                                 end a game left open with --stay
 
 What run does:
   1. checks: the game isn't running; the Screenshot Studio zip in your mods folder is this repo's

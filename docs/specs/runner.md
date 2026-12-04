@@ -15,6 +15,8 @@ folder, and it keeps the savegame as it was.
 - **RUN-010** The plans are smoke (the default), orbit, colors, lights, burst, building and menus; each starts with
   ssEnter and ends with quit, and has a text. `plans` prints each plan's name and text and its steps joined with
   " / ".
+- **RUN-095** The usage text at the top of `fs25_run_game.py` (what `--help` shows) names every plan and the
+  commands saves, run, plans and close.
 - **RUN-011** `--steps` replaces the plan's steps with the given ones.
 - **RUN-012** `--target <name>` puts `ssTarget <name>` (trimmed) first and drops any other ssTarget step.
 - **RUN-013** `--move` puts ssMove right after the first ssEnter step (or first) and `ssMove back` before quit (or

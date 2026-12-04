@@ -112,10 +112,11 @@ def shot_info(folder):
 
 
 def label(meta):
-    """Short text for lists and the sheet: 'orbit, golden' / 'ui, HUD' / 'color Red'."""
+    """Short text for lists and the sheet: 'orbit, golden' / 'ui, HUD' / 'color Red'; '' when nothing is known."""
     if not meta:
         return ""
-    parts = [meta.get("kind", "?") + (" " + meta["color"] if meta.get("color") else "")]
+    first = " ".join(meta[k] for k in ("kind", "color") if meta.get(k))
+    parts = [first] if first else []
     if meta.get("hud") == "true":
         parts.append("HUD")
     if meta.get("light") not in (None, "game"):

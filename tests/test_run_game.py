@@ -431,6 +431,11 @@ r, out = out_of(rg.main, ["plans"])
 check(sorted(rg.PLANS) == ["building", "burst", "colors", "lights", "menus", "orbit", "smoke"]
       and f"smoke   {rg.PLAN_TEXT['smoke']}\n        " + " / ".join(rg.PLANS["smoke"]) in out
       and all(f"{k:7s} {rg.PLAN_TEXT[k]}" in out for k in rg.PLANS), "RUN-010 the seven plans, each with its text and its steps")
+usage = rg.__doc__.split("What run does:")[0]
+plan_arg = re.search(r"--plan ([a-z|]+)", usage)
+check(plan_arg is not None and sorted(plan_arg.group(1).split("|")) == sorted(rg.PLANS)
+      and all(f"fs25_run_game.py {c}" in usage for c in ("saves", "run", "plans", "close")),
+      f"RUN-095 the usage text names every plan and saves, run, plans, close ({plan_arg and plan_arg.group(1)})")
 
 # RUN-011 to RUN-015: how main puts the steps together
 got = {}

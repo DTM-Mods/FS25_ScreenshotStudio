@@ -11,7 +11,7 @@ What to enter in the GIANTS ModHub upload form for this mod. Each text box below
 | Title English | DTM Screenshot Studio |
 | Title German | DTM Screenshot Studio |
 | Title French | DTM Screenshot Studio |
-| Version | `0` `2` `2` `3` |
+| Version | `0` `2` `2` `9` |
 | Author | DTM Mods, Fennell |
 | Manufacturer | Lizard |
 | Category 1 | Gameplay |
@@ -47,10 +47,10 @@ A tool for modders: the game takes the screenshots of your mod for the ModHub an
 
 How to use: pictures go to modSettings/FS25_ScreenshotStudio/<mod name>/. The keys can be changed in Options > Controls.
 
-Changelog 0.2.2.2:
-- New console commands ssClick, ssTab and ssType: press buttons, switch tabs and type into menus.
-- ssView can take the framed shots from further away.
-- Pictures are numbered 1.jpg, 2.jpg and so on.
+Changelog 0.2.2.9:
+- Saving the game while a light preset is on keeps the game's own time.
+- Every color keeps a hitched vehicle in the picture when it has no matching color.
+- The light message rounds the hour to the minute (17:00, never 16:60); a burst shows half a second as 0.5 s.
 ```
 
 ## Description German
@@ -67,10 +67,10 @@ Ein Werkzeug für Modder: Das Spiel nimmt die Screenshots deiner Mod für den Mo
 
 So geht's: Die Bilder landen in modSettings/FS25_ScreenshotStudio/<Modname>/. Die Tasten lassen sich unter Optionen > Steuerung ändern.
 
-Changelog 0.2.2.2:
-- Neue Konsolenbefehle ssClick, ssTab und ssType: Knöpfe drücken, Reiter wechseln und in Menüs tippen.
-- ssView kann die gerahmten Bilder aus größerer Entfernung aufnehmen.
-- Die Bilder sind durchnummeriert: 1.jpg, 2.jpg und so weiter.
+Changelog 0.2.2.9:
+- Speichern, während ein Licht-Preset an ist, behält die eigene Uhrzeit des Spiels.
+- Jede Farbe: Ein angehängtes Fahrzeug ohne passende Farbe bleibt im Bild.
+- Die Licht-Meldung rundet die Stunde auf die Minute (17:00, nie 16:60); eine Serie zeigt eine halbe Sekunde als 0.5 s.
 ```
 
 ## Description French
@@ -87,10 +87,10 @@ Un outil pour les moddeurs : le jeu prend les captures d'écran de votre mod pou
 
 Utilisation : les images vont dans modSettings/FS25_ScreenshotStudio/<nom du mod>/. Les touches se changent dans Options > Commandes.
 
-Changelog 0.2.2.2 :
-- Nouvelles commandes de console ssClick, ssTab et ssType : appuyer sur des boutons, changer d'onglet et taper dans les menus.
-- ssView peut prendre les images cadrées de plus loin.
-- Les images sont numérotées 1.jpg, 2.jpg, etc.
+Changelog 0.2.2.9 :
+- Sauvegarder pendant qu'un préréglage de lumière est actif garde l'heure du jeu.
+- Chaque couleur : un véhicule attelé sans couleur correspondante reste dans l'image.
+- Le message de lumière arrondit l'heure à la minute (17:00, jamais 16:60) ; une rafale affiche une demi-seconde comme 0.5 s.
 ```
 
 ## Before uploading

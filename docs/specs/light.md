@@ -10,7 +10,7 @@ back afterwards. Only the time changes, never the day, so crops don't grow.
   monotonic day, day and days per period), updates the lighting at once, and sets its weather through the game's
   weather command.
 - **LIGHT-004** It answers, and shows as an in-game notification starting "Screenshot Studio: ", "Light <i>/4:
-  <text>, <HH>:<MM>. Again for the next."
+  <text>, <HH>:<MM>. Again for the next.", the hour rounded to the minute (16.999 is 17:00, never 16:60).
 - **LIGHT-005** A weather type the game doesn't have is left out (the log says "Weather type <type> doesn't exist
   here, keeping the weather"); what the weather command answers is logged.
 - **LIGHT-006** When the game refuses the time, the answer and the notification say "Light failed: <error>" and no

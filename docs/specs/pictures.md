@@ -13,6 +13,8 @@ allowed), and checks the ModHub set against GIANTS' rules.
   is skipped with "? <file> can't be read, skipped".
 - **PIC-004** A picture's label is "<kind>[ <color>]", then ", HUD" when it has the HUD, then ", <light>" unless the
   light is the game's ("orbit, golden", "ui, HUD", "color Red, midday").
+- **PIC-006** A picture with nothing known about it (no kind, color, HUD or light, as with `add` of a file Screenshot
+  Studio didn't list) has no label: pick and add print no `[?]` for it.
 - **PIC-005** A repo argument that is an existing folder or has a slash in it is a path; else the folder of that name
   (any case) with a modDesc.xml is looked for up to three levels under the projects folder (four levels above the
   tool), skipping hidden folders, `old_mods`, `backups`, `node_modules` and `__pycache__`; none or more than one stops

@@ -2,6 +2,15 @@
 
 The release page of a version takes its text from the section of that version here.
 
+## 0.2.2.9
+
+- Fixed: the light message showed an hour like 16.999 (`ssLight golden 16.999`) as 16:60; it now rounds to the minute: 17:00.
+- Fixed: a burst with half a second between shots (`ssBurst 20 0.5`) said "one every 0 s"; the seconds now show to a tenth (0.5 s, 1.4 s).
+- Fixed: leaving the game while `ssMenu` was still opening a page logged in the main menu that the page didn't open; leaving now forgets it.
+- Picture tool: `add` of a picture Screenshot Studio didn't list no longer prints `[?]` after it.
+- Game runner: its usage text (`--help`) lists every plan (building and menus too) and the `close` command.
+- README: the numbers for a building's flat test area (0.45 times its longer side, 4 to 18 m), the flatness of a place for `ssMove` (0.8 m plus 2% of the distance looked at) and the START presses (at most 8) are now stated as the mod does them.
+
 ## 0.2.2.8
 
 - Fixed: saving the game while a light preset is on (Right Ctrl + 4, `ssLight`) saved the preset's hour; the savegame now gets the game's own time, and the preset stays on after the save.

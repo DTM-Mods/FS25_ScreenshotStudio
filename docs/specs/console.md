@@ -17,6 +17,8 @@ switch and the studio camera it places for framed views.
 - **CON-010** Leaving the game ends a running batch (as in SHOT-020), clears a render trial (METHOD-026), moves a
   moved machine back (MOVE-021), puts other mods' drawing back, removes the console commands, removes and deletes the
   studio camera, and forgets the light preset, the autorun, a pending camera switch and the target.
+- **CON-011** Leaving the game also forgets an in-game menu page ssMenu is still opening and a page that didn't open
+  (MENU), so nothing about them is logged or answered after leaving.
 
 ## ssFolder
 - **CON-020** `ssFolder <name>` puts the next batches' pictures into that folder (the name made safe as in SHOT-003)

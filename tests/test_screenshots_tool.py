@@ -209,7 +209,10 @@ check([os.path.basename(f) for f in tool.numbered(os.path.join(old, "screenshots
 
 # --- 1 not from the studio, and fewer than 3
 shutil.rmtree(shots)
-run("add", repo, os.path.join(studio, "wide_steam.jpg"))
+code, out = run("add", repo, os.path.join(studio, "wide_steam.jpg"))
+check("from wide_steam.jpg" in out and "[" not in out.split("from wide_steam.jpg")[1].splitlines()[0]
+      and tool.label({"from": "wide_steam.jpg"}) == "" and tool.label({"color": "Red"}) == "Red",
+      f"PIC-006 a picture nothing is known about has no label: no [?] ({out.strip().splitlines()[0]})")
 code, out = run("check", repo)
 check(code == 1 and "ModHub wants at least 3" in out and "check by eye that it has no UI" in out
       and "none is a burst shot" in out, "PIC-040 PIC-041 one Steam shot: too few, UI unknown, nothing in action")
@@ -358,7 +361,7 @@ try:
 finally:
     tool.Image.Image.save = real_save
 line = [l for l in out.splitlines() if l.startswith(os.path.join(r3, "screenshots", "4.jpg"))]
-check(len(line) == 1 and line[0].endswith("from clean_20261112_120000_01.png  [?]  + modhub/screenshots/1.jpg")
+check(len(line) == 1 and line[0].endswith("from clean_20261112_120000_01.png  + modhub/screenshots/1.jpg")
       and "ModHub set, modhub/screenshots/:" in out, f"PIC-024 a line per picture, then check ({line})")
 check(saved == [("repos/FS25_Crop/screenshots/4.jpg", 90, (1920, 1080)), ("repos/FS25_Crop/modhub/screenshots/1.jpg", 92, (1600, 900))],
       f"PIC-022 PIC-023 README copy quality 90 (next number 4), ModHub copy quality 92 (its own next number 1) ({saved})")

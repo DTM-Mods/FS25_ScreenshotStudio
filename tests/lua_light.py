@@ -25,6 +25,8 @@ check(msg == "Light 1/4: golden hour, 16:30. Again for the next." and g.notes()[
 check(T.weather == "SUN", "LIGHT-003 its weather through the game's weather command")
 check(SS.consoleLight(SS, "golden", "16.5").startswith("Light 1/4: golden hour, 16:30") and T.env.dayTime == 16.5 * HOUR,
       "LIGHT-021 ssLight golden 16.5 is 16:30")
+msg = SS.consoleLight(SS, "golden", "16.999")
+check(msg.startswith("Light 1/4: golden hour, 17:00."), f"LIGHT-004 the hour rounded to the minute: 16.999 is 17:00, not 16:60 ({msg})")
 # unknown weather type, what the command answers
 g.ex("WeatherType.CLOUDY = nil")
 g.clear_logs()

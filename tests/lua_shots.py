@@ -212,7 +212,7 @@ g = screen_game()
 SS, T, G = g.SS, g.T, g.G
 check(SS.consoleBurst(SS) == "Burst started" and len(lua_list(SS.queue)) == 19, "SHOT-060 ssBurst alone: 20 shots")
 check(g.notes()[-1] == "Screenshot Studio: burst, 20 shots, one every 3 s. Right Ctrl + 5 again to stop.",
-      f"SHOT-061 the notification ({g.notes()[-1]})")
+      f"SHOT-065 the notification, whole seconds without .0 ({g.notes()[-1]})")
 check(SS.consoleBurst(SS) == "Burst stopped" and SS.session is None, "SHOT-063 ssBurst again while waiting: stopped at once")
 SS.consoleBurst(SS, "0.4")
 check(len(lua_list(SS.queue)) == 0, "SHOT-060 at least 1 shot")
@@ -226,9 +226,13 @@ gaps = [round(b - a, 2) for a, b in zip(times, times[1:])]
 check(len(times) == 3 and all(0.5 <= d <= 0.56 for d in gaps), f"SHOT-060 at least 0.5 s apart ({gaps})")
 g.run(2)
 SS.consoleBurst(SS, "2", "1.4")
-check(g.notes()[-1] == "Screenshot Studio: burst, 2 shots, one every 1 s. Right Ctrl + 5 again to stop.",
-      f"SHOT-061 the seconds in whole seconds ({g.notes()[-1]})")
+check(g.notes()[-1] == "Screenshot Studio: burst, 2 shots, one every 1.4 s. Right Ctrl + 5 again to stop.",
+      f"SHOT-065 the seconds to a tenth ({g.notes()[-1]})")
 g.run(4)
+SS.consoleBurst(SS, "2", "0.5")
+check(g.notes()[-1] == "Screenshot Studio: burst, 2 shots, one every 0.5 s. Right Ctrl + 5 again to stop.",
+      f"SHOT-065 half a second is 0.5, not 0 ({g.notes()[-1]})")
+g.run(2)
 # stop while a picture is being taken: it ends after that picture
 SS.consoleBurst(SS, "5", "1")
 g.run(0.85)

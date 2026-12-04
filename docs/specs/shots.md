@@ -69,11 +69,12 @@ covers the batch and the four kinds that aren't colors: clean shot, orbit, UI sh
 - **SHOT-060** Right Ctrl + 5 and `ssBurst [count] [seconds]` take `count` pictures of kind burst (20 by default, at
   least 1, whole numbers) of the current view, one every `seconds` (3 by default, at least 0.5), the first right
   away; ssBurst answers "Burst started".
-- **SHOT-061** Starting a burst shows the notification "Screenshot Studio: burst, <N> shots, one every <S> s. Right
-  Ctrl + 5 again to stop.", with <S> in whole seconds.
+- ~~**SHOT-061**~~ Retired in 0.2.2.9 (whole seconds showed 0.5 s as "one every 0 s"), replaced by SHOT-065.
 - **SHOT-062** With a render method known the HUD stays up during a burst, for driving (the render leaves it out);
   with the screen method, or none known yet, it is hidden.
 - **SHOT-063** Right Ctrl + 5 or `ssBurst` again stops the burst: no more pictures; waiting for the next picture it
   ends at once, else after the picture it is taking; ssBurst then answers "Burst stopped".
 - **SHOT-064** With an ssTarget you don't sit in, every burst picture is taken from the target's framed view; else
   from the current view.
+- **SHOT-065** Starting a burst shows the notification "Screenshot Studio: burst, <N> shots, one every <S> s. Right
+  Ctrl + 5 again to stop.", with <S> rounded to a tenth of a second and no ".0" (3, 0.5, 1.4).
