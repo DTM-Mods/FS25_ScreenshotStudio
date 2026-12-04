@@ -4,7 +4,7 @@
     python fs25_run_game.py run <save> [--plan smoke|orbit|colors|lights|burst|building|menus]
                                        [--steps "ssOrbit" ...] [--target "PX150"] [--menu UWMFrame]
                                        [--folder <name>] [--move] [--keep-open] [--stay] [--sheet]
-                                       [--anyway] [--dry-run] (--help: all options)
+                                       [--anyway] [--dry-run] (run --help: all options)
     python fs25_run_game.py plans                                 what each plan does
     python fs25_run_game.py close                                 end a game left open with --stay
 

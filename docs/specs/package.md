@@ -42,8 +42,9 @@ numbers the modDesc description and the README state, tied to the code so the do
 - **PKG-031** The README's text states the script's numbers: buildings within 150 m and vehicles within 40 m on
   foot, on foot 60 m from a target without a seat, the machine filling 85% of the picture, rays to 27 points, a
   trunk within 4.5 m, orbit steps of 15 or 30 degrees, at most 60 colors, places 40 to 320 m out, flat within 0.8 m
-  plus 2% of the distance looked at (the half diagonal plus 8 m), nothing within 8 m, an autorun less than 20 minutes old, its first step 10 seconds after the save runs, a new
-  autorun looked for every 2 seconds, a waitgo of at most 600 seconds, and the crash guard's 10 seconds.
+  plus 2% of the distance looked at (the half diagonal plus 8 m), nothing within 8 m, an autorun less than 20
+  minutes old, its first step 10 seconds after the save runs, a new autorun looked for every 2 seconds, a waitgo of
+  at most 600 seconds, and the crash guard's 10 seconds.
 - **PKG-032** The README's console table states the defaults: ssView 35 degrees off the front and 12 up, ssOrbit 8
   ring shots, ssUi 5 seconds, ssBurst 20 shots every 3 seconds, ssGolden 18.5, ssRadius 18, ssList 150 m.
 - **PKG-033** The README states the runner's START numbers: Enter after the log has been quiet for 12 seconds, again
